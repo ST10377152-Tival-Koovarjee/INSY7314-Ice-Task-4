@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { requireAdmin } from '../middleware/adminMiddleware.js';
+import { getMe, updateMe, getAllUsers, deleteUser, promoteUser, demoteUser } from '../controllers/userController.js';
+const router = Router();
+router.get('/me', authenticate, getMe);
+router.put('/me', authenticate, updateMe);
+router.get('/', authenticate, requireAdmin, getAllUsers);
+router.delete('/:userId', authenticate, requireAdmin, deleteUser);
+router.put('/:userId/promote', authenticate, requireAdmin, promoteUser);
+router.put('/:userId/demote', authenticate, requireAdmin, demoteUser);
+export default router;

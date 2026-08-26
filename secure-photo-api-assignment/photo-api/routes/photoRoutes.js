@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate } from '../middleware/authMiddleware.js';
+import { requireAdmin } from '../middleware/adminMiddleware.js';
+import { upload } from '../middleware/uploadMiddleware.js';
+import { getPhotos, getAllPhotos, uploadPhoto, updatePhoto, deletePhoto } from '../controllers/photoController.js';
+const router = Router();
+router.get('/', authenticate, getPhotos);
+router.get('/all', authenticate, requireAdmin, getAllPhotos);
+router.post('/', authenticate, upload.single('image'), uploadPhoto);
+router.put('/:photoId', authenticate, upload.single('image'), updatePhoto);
+router.delete('/:photoId', authenticate, deletePhoto);
+export default router;
